@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OCR Pro - Tối ưu Camera</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cảnh báo nếu không dùng HTTPS -->
+        <div id="https-warning" style="display:none; background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; border: 1px solid #f87171;">
+            <i class="fas fa-exclamation-triangle"></i> <b>Lỗi bảo mật:</b> Camera chỉ hoạt động trên HTTPS hoặc Localhost.
+        </div>
+
+        <header>
+            <div class="brand"><h1>OCR PRO</h1></div>
+            <button id="theme-toggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+        </header>
+
+        <main>
+            <div class="viewport-container">
+                <video id="video" autoplay playsinline muted></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+                
+                <div id="camera-overlay" class="overlay">
+                    <div class="focus-bracket"></div>
+                </div>
+
+                <div id="permission-screen" class="status-overlay" style="display:none;">
+                    <i class="fas fa-video-slash" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <p id="error-message">Vui lòng cấp quyền Camera</p>
+                    <button id="retry-permission" class="main-btn">Thử lại</button>
+                </div>
+
+                <div id="ocr-loader" class="status-overlay" style="display:none;">
+                    <div class="spinner"></div>
+                    <p id="status-text">Đang quét... 0%</p>
+                </div>
+            </div>
+
+            <div class="camera-actions">
+                <button id="switch-camera" class="secondary-btn"><i class="fas fa-sync"></i></button>
+                <button id="capture-btn" class="main-btn pulse">CHỤP & QUÉT</button>
+            </div>
+
+            <div class="result-card">
+                <textarea id="result-text" placeholder="Kết quả..." rows="3"></textarea>
+                <div class="floating-actions">
+                    <button id="copy-btn"><i class="fas fa-copy"></i></button>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </main>
+    </div>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
